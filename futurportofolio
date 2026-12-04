@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Karim Touati | Portfolio BTS SIO SISR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#060b10',
+            surface: '#0b131d',
+            surfaceHover: '#101c2a',
+            borderCol: '#17283a',
+            cyanNeon: '#00b4ff',
+            mintNeon: '#00ff9d',
+            textMain: '#e6f1ff',
+            textMuted: '#8899a6',
+          },
+          fontFamily: {
+            display: ['"Chakra Petch"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --neon-cyan: #00b4ff;
+      --neon-mint: #00ff9d;
+      --bg-dark: #060b10;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #e6f1ff;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .bg-tech-grid {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(0, 180, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 180, 255, 0.035) 1px, transparent 1px);
+    }
+
+    .hero-name-gradient {
+      background: linear-gradient(180deg, #00c3ff 0%, #00c3ff 48%, #00ff9d 54%, #00ff9d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 22px rgba(0, 212, 255, 0.25));
+      letter-spacing: 0.04em;
+    }
+
+    .neon-glow-btn {
+      background: linear-gradient(90deg, #0095ff 0%, #00b4ff 100%);
+      box-shadow: 0 0 20px rgba(0, 180, 255, 0.45);
+      transition: all 0.25s ease;
+    }
+    .neon-glow-btn:hover {
+      box-shadow: 0 0 28px rgba(0, 255, 157, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .outline-neon-btn {
+      border: 1px solid rgba(0, 255, 157, 0.65);
+      color: #00ff9d;
+      background: rgba(6, 11, 16, 0.6);
+      box-shadow: inset 0 0 12px rgba(0, 255, 157, 0.08);
+      transition: all 0.25s ease;
+    }
+    .outline-neon-btn:hover {
+      background: rgba(0, 255, 157, 0.12);
+      box-shadow: 0 0 18px rgba(0, 255, 157, 0.28), inset 0 0 12px rgba(0, 255, 157, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .cyber-card {
+      background: rgba(11, 19, 29, 0.85);
+      border: 1px solid #17283a;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .cyber-card:hover {
+      border-color: rgba(0, 212, 255, 0.5);
+      box-shadow: 0 10px 30px -10px rgba(0, 180, 255, 0.2);
+      transform: translateY(-3px);
+    }
+
+    .cursor-block {
+      display: inline-block;
+      width: 10px;
+      height: 1.15em;
+      background-color: #00e5ff;
+      vertical-align: middle;
+      margin-left: 3px;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #060b10; }
+    ::-webkit-scrollbar-thumb { background: #17283a; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00b4ff; }
+
+    .no-glow .hero-name-gradient { filter: none; }
+    .no-glow .neon-glow-btn { box-shadow: none; }
+
+    @media print {
+      body { background: #ffffff !important; color: #111827 !important; }
+      header, #accueil, #apropos, #competences, #experiences, #certifications, #projets, #veille, #contact, footer, #network-canvas, #settings-modal { display: none !important; }
+      #cv { display: block !important; padding: 0 !important; margin: 0 !important; }
+      .cyber-card { background: #ffffff !important; border: 1px solid #d1d5db !important; color: #111827 !important; box-shadow: none !important; }
+      .text-textMuted { color: #4b5563 !important; }
+      .text-cyanNeon, .text-mintNeon { color: #0369a1 !important; }
+    }
+  </style>
+</head>
+<body class="bg-tech-grid relative selection:bg-cyanNeon selection:text-bg">
+
+  <!-- Canevas réseau interactif -->
+  <canvas id="network-canvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Barre de navigation -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-bg/85 backdrop-blur-md border-b border-borderCol/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#accueil" class="flex items-center gap-3 group">
+        <div class="relative w-10 h-10 flex items-center justify-center">
+          <svg viewBox="0 0 44 48" class="w-10 h-10">
+            <defs>
+              <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#00b4ff"/>
+                <stop offset="100%" stop-color="#00ff9d"/>
+              </linearGradient>
+            </defs>
+            <polygon points="22,2 41,13 41,35 22,46 3,35 3,13" fill="#0b131d" stroke="url(#hexGrad)" stroke-width="2.2"/>
+          </svg>
+          <span class="absolute font-display font-bold text-xs tracking-wider text-white group-hover:text-mintNeon transition-colors">KT</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-sm tracking-widest text-white leading-tight">KARIM TOUATI</span>
+          <span class="font-mono text-[10px] tracking-widest text-cyanNeon">// BTS SIO SISR</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 font-mono text-xs tracking-wider text-textMuted">
+        <a href="#accueil" class="nav-link hover:text-mintNeon transition-colors py-1">ACCUEIL</a>
+        <a href="#apropos" class="nav-link hover:text-mintNeon transition-colors py-1">À PROPOS</a>
+        <a href="#competences" class="nav-link hover:text-mintNeon transition-colors py-1">COMPÉTENCES</a>
+        <a href="#experiences" class="nav-link hover:text-mintNeon transition-colors py-1">EXPÉRIENCES</a>
+        <a href="#certifications" class="nav-link hover:text-mintNeon transition-colors py-1">CERTIFICATIONS</a>
+        <a href="#projets" class="nav-link hover:text-mintNeon transition-colors py-1">PROJETS</a>
+        <a href="#veille" class="nav-link hover:text-mintNeon transition-colors py-1">VEILLE</a>
+        <a href="#cv" class="nav-link hover:text-mintNeon transition-colors py-1">CV</a>
+        <a href="#contact" class="nav-link hover:text-mintNeon transition-colors py-1">CONTACT</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="https://github.com/karimo59260/portofolio" target="_blank" rel="noopener noreferrer" title="Dépôt GitHub karimo59260/portofolio" class="w-9 h-9 rounded-full bg-surface border border-borderCol flex items-center justify-center text-textMuted hover:text-mintNeon hover:border-mintNeon transition-all">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+
+        <button id="settings-btn" title="Paramètres d'affichage" class="w-9 h-9 rounded-full bg-surface border border-borderCol flex items-center justify-center text-cyanNeon hover:border-mintNeon hover:text-mintNeon transition-all">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+
+        <button id="mobile-menu-btn" class="lg:hidden w-9 h-9 rounded-lg bg-surface border border-borderCol flex items-center justify-center text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface border-b border-borderCol px-6 py-4 space-y-3 font-mono text-xs">
+      <a href="#accueil" class="block text-textMuted hover:text-mintNeon">ACCUEIL</a>
+      <a href="#apropos" class="block text-textMuted hover:text-mintNeon">À PROPOS</a>
+      <a href="#competences" class="block text-textMuted hover:text-mintNeon">COMPÉTENCES</a>
+      <a href="#experiences" class="block text-textMuted hover:text-mintNeon">EXPÉRIENCES</a>
+      <a href="#certifications" class="block text-textMuted hover:text-mintNeon">CERTIFICATIONS</a>
+      <a href="#projets" class="block text-textMuted hover:text-mintNeon">PROJETS</a>
+      <a href="#veille" class="block text-textMuted hover:text-mintNeon">VEILLE</a>
+      <a href="#cv" class="block text-textMuted hover:text-mintNeon">CV</a>
+      <a href="#contact" class="block text-textMuted hover:text-mintNeon">CONTACT</a>
+    </div>
+  </header>
+
+  <!-- SECTION HERO -->
+  <section id="accueil" class="relative z-10 min-h-screen flex flex-col justify-between items-center pt-28 pb-10 px-4 text-center">
+    <div></div>
+
+    <div class="max-w-4xl mx-auto flex flex-col items-center">
+      <div class="inline-block px-3 py-1 mb-6 font-mono text-xs sm:text-sm font-semibold text-bg rounded-sm shadow-[0_0_20px_rgba(0,255,157,0.45)]" style="background: linear-gradient(90deg, #00b4ff 0%, #00ff9d 100%);">
+        root@portfolio:~$
+      </div>
+
+      <h1 id="hero-title" class="font-display font-bold text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] leading-none mb-5 hero-name-gradient select-none">
+        Karim Touati
+      </h1>
+
+      <div class="h-8 mb-8 flex items-center justify-center font-mono text-base sm:text-xl text-cyanNeon">
+        <span id="typewriter-text"></span><span class="cursor-block"></span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-9 font-mono text-xs sm:text-sm">
+        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface/90 border border-borderCol text-textMain">
+          <svg class="w-4 h-4 text-cyanNeon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+          <span>BTS SIO SISR — 1<sup>re</sup> année</span>
+        </div>
+
+        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface/90 border border-borderCol text-textMain">
+          <svg class="w-4 h-4 text-mintNeon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/>
+          </svg>
+          <span>Lille, France</span>
+        </div>
+
+        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-surface/90 border border-mintNeon/40 text-mintNeon">
+          <span class="w-2 h-2 rounded-full bg-mintNeon animate-ping"></span>
+          <span>Recherche Alternance 18 mois</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+        <a href="#apropos" class="neon-glow-btn px-7 py-3.5 rounded-lg font-mono text-xs sm:text-sm font-bold tracking-wider text-bg flex items-center gap-2">
+          <span>DÉCOUVRIR</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </a>
+
+        <a href="#projets" class="outline-neon-btn px-7 py-3.5 rounded-lg font-mono text-xs sm:text-sm font-semibold tracking-wider flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+          </svg>
+          <span>MES PROJETS</span>
+        </a>
+
+        <a href="https://github.com/karimo59260" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-lg font-mono text-xs sm:text-sm font-semibold tracking-wider border border-borderCol bg-surface/80 text-textMain hover:border-cyanNeon hover:text-cyanNeon transition-all flex items-center gap-2">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>GITHUB</span>
+        </a>
+      </div>
+
+      <!-- Barre de statut système -->
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 font-mono text-xs text-textMuted bg-surface/60 border border-borderCol/70 px-5 py-2.5 rounded-full">
+        <span class="flex items-center gap-2 text-mintNeon">
+          <span class="w-2 h-2 rounded-full bg-mintNeon shadow-[0_0_8px_#00ff9d]"></span>
+          SYSTEM ONLINE
+        </span>
+        <span class="text-borderCol">|</span>
+        <span id="live-clock" class="text-textMain">--:--:--</span>
+        <span class="text-borderCol">|</span>
+        <span class="text-cyanNeon">[VISITOR]: <span id="visitor-ip">192.168.59.104</span></span>
+        <span class="text-borderCol">|</span>
+        <span class="flex items-center gap-1.5 text-mintNeon">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg>
+          <span id="visitor-count">42</span> visiteurs
+        </span>
+      </div>
+    </div>
+
+    <a href="#apropos" class="mt-8 font-mono text-[10px] tracking-[0.35em] text-textMuted hover:text-cyanNeon transition-colors animate-bounce">
+      SCROLL
+    </a>
+  </section>
+
+  <!-- SECTION À PROPOS -->
+  <section id="apropos" class="relative z-10 py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="mb-12">
+      <span class="font-mono text-xs text-mintNeon tracking-widest">// 01. IDENTIFICATION_UTILISATEUR</span>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1">À Propos de Moi</h2>
+      <div class="w-20 h-1 bg-gradient-to-r from-cyanNeon to-mintNeon mt-3 rounded-full"></div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 cyber-card rounded-xl p-6 sm:p-8 space-y-5">
+        <div class="flex items-center gap-2 pb-3 border-b border-borderCol font-mono text-xs text-textMuted">
+          <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+          <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+          <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+          <span class="ml-2 text-cyanNeon">karim@sisr-lille:~/profil.sh</span>
+        </div>
+
+        <p class="text-textMain leading-relaxed">
+          Après <strong class="text-mintNeon font-semibold">22 années d'expérience professionnelle</strong> dans le secteur des services funéraires — un environnement exigeant où la rigueur absolue, la gestion du stress, le sens du service et la confidentialité sont essentiels — j'ai engagé une reconversion volontaire et structurée vers l'informatique.
+        </p>
+        <p class="text-textMuted leading-relaxed">
+          Actuellement étudiant en <strong class="text-white">1<sup>re</sup> année de BTS SIO option SISR</strong> (Solutions d'Infrastructure, Systèmes et Réseaux) dans la métropole lilloise, je combine une forte maturité professionnelle avec une pratique quotidienne en laboratoire personnel (virtualisation, administration Windows/Linux, gestion de parc et support).
+        </p>
+        <p class="text-textMuted leading-relaxed">
+          <strong class="text-cyanNeon">Objectif :</strong> Intégrer une entreprise en <strong class="text-white">alternance de 18 mois</strong> sur Lille / Villeneuve-d'Ascq en tant que technicien systèmes, réseaux et support, avant de poursuivre vers une spécialisation en <strong class="text-mintNeon">cybersécurité</strong>.
+        </p>
+
+        <div class="pt-3 flex flex-wrap gap-2 font-mono text-xs">
+          <span class="px-3 py-1.5 rounded bg-bg border border-borderCol text-cyanNeon">#Rigueur</span>
+          <span class="px-3 py-1.5 rounded bg-bg border border-borderCol text-mintNeon">#SensDuService</span>
+          <span class="px-3 py-1.5 rounded bg-bg border border-borderCol text-cyanNeon">#AdministrationSISR</span>
+          <span class="px-3 py-1.5 rounded bg-bg border border-borderCol text-mintNeon">#Cybersécurité</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+        <div class="cyber-card rounded-xl p-5 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-lg bg-cyanNeon/10 border border-cyanNeon/30 flex items-center justify-center text-cyanNeon
