@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1020">
+  <meta name="description" content="Portfolio de Karim Touati, étudiant en BTS SIO SISR, en reconversion professionnelle et à la recherche d’une entreprise pour son alternance.">
+  <title>Karim Touati — Portfolio BTS SIO SISR</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a1020;
+      --surface: #111a2d;
+      --surface-soft: #151f34;
+      --line: rgba(178, 198, 229, .14);
+      --text: #edf3ff;
+      --muted: #a7b4ca;
+      --cyan: #66e4dc;
+      --blue: #8db4ff;
+      --lime: #d3ef7a;
+      --radius: 22px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 4%, rgba(52, 116, 188, .17), transparent 34rem),
+        radial-gradient(ellipse at 8% 36%, rgba(42, 168, 160, .09), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 3px solid var(--lime);
+      outline-offset: 4px;
+      border-radius: 5px;
+    }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 44px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(178, 198, 229, .1);
+      background: rgba(10, 16, 32, .82);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 750;
+      letter-spacing: -.025em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      color: #06121a;
+      background: linear-gradient(135deg, var(--cyan), var(--lime));
+      font-size: .79rem;
+      font-weight: 900;
+    }
+
+    .brand span:last-child {
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 550;
+      letter-spacing: .02em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.1vw, 28px);
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: .88rem;
+      text-decoration: none;
+      transition: color .18s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-links .nav-contact {
+      color: var(--bg);
+      background: var(--cyan);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-weight: 750;
+    }
+
+    .nav-links .nav-contact:hover {
+      color: var(--bg);
+      background: #91f0e9;
+    }
+
+    .hero { padding: clamp(60px, 9vw, 112px) 0 62px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(340px, .85fr);
+      align-items: center;
+      gap: clamp(36px, 7vw, 92px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--cyan);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 23px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 20px 0;
+      font-size: clamp(2.7rem, 6.1vw, 5.45rem);
+      line-height: .99;
+      letter-spacing: -.067em;
+      font-weight: 770;
+    }
+
+    h1 em {
+      color: var(--cyan);
+      font-style: normal;
+    }
+
+    .hero-copy {
+      max-width: 660px;
+      color: #bdc9db;
+      font-size: clamp(1.02rem, 1.7vw, 1.18rem);
+      line-height: 1.8;
+    }
+
+    .hero-copy strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 13px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: .91rem;
+      font-weight: 760;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+
+    .button-primary {
+      background: var(--cyan);
+      color: #06131c;
+    }
+
+    .button-primary:hover { background: #91f0e9; }
+
+    .button-secondary {
+      border-color: var(--line);
+      color: var(--text);
+      background: rgba(255,255,255,.025);
+    }
+
+    .button-secondary:hover {
+      border-color: rgba(102, 228, 220, .5);
+      background: rgba(102, 228, 220, .07);
+    }
+
+    .button svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 25px;
+      color: var(--muted);
+      font-size: .87rem;
+    }
+
+    .pulse {
+      position: relative;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 5px rgba(211, 239, 122, .11);
+    }
+
+    .network-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 395px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(23, 36, 59, .93), rgba(13, 23, 40, .9));
+      box-shadow: 0 30px 90px rgba(0,0,0,.24), inset 0 1px rgba(255,255,255,.05);
+    }
+
+    .network-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .35;
+      background-image:
+        linear-gradient(rgba(141,180,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(141,180,255,.08) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+
+    .network-head {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: .75rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .live-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--lime);
+      font-size: .68rem;
+      font-weight: 800;
+    }
+
+    .live-label::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: currentColor;
+      border-radius: 50%;
+    }
+
+    .topology {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 13px 0 0;
+    }
+
+    .diagram-label {
+      fill: #dce8f8;
+      font: 600 12px Inter, system-ui, sans-serif;
+    }
+
+    .diagram-small {
+      fill: #91a4bd;
+      font: 500 10px Inter, system-ui, sans-serif;
+    }
+
+    .terminal {
+      position: relative;
+      z-index: 1;
+      margin-top: -5px;
+      padding: 15px 17px;
+      border: 1px solid rgba(178,198,229,.13);
+      border-radius: 15px;
+      background: rgba(6, 12, 23, .62);
+      color: #9fb3ca;
+      font: 500 .77rem/1.85 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .terminal .prompt { color: var(--cyan); }
+    .terminal .ok { color: var(--lime); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 44px;
+    }
+
+    .stat {
+      border-left: 1px solid rgba(102,228,220,.45);
+      padding: 2px 0 2px 15px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      letter-spacing: -.04em;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    section { padding: 80px 0; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      color: var(--cyan);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 8px 0 0;
+      font-size: clamp(2rem, 4vw, 3.15rem);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+
+    .section-intro {
+      max-width: 500px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 22px;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(17,26,45,.72);
+    }
+
+    .about-copy { padding: clamp(24px, 4vw, 38px); }
+
+    .about-copy p {
+      margin: 0 0 17px;
+      color: #c1ccdc;
+    }
+
+    .about-copy p:last-child { margin-bottom: 0; }
+    .about-copy strong { color: var(--text); }
+
+    .transfer-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      background: linear-gradient(145deg, rgba(34, 64, 81, .55), rgba(17,26,45,.8));
+    }
+
+    .transfer-card .quote-mark {
+      color: var(--cyan);
+      font: 700 4.5rem/.8 Georgia, serif;
+    }
+
+    .transfer-card blockquote {
+      margin: 18px 0 28px;
+      font-size: 1.22rem;
+      line-height: 1.55;
+      letter-spacing: -.02em;
+    }
+
+    .transfer-card footer {
+      color: var(--muted);
+      font-size: .83rem;
+    }
+
+    .qualities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 21px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #c9d5e6;
+      background: rgba(255,255,255,.025);
+      font-size: .75rem;
+    }
+
+    .chip::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      background: var(--cyan);
+      border-radius: 50%;
+    }
+
+    .skills-section {
+      background: linear-gradient(180deg, transparent, rgba(19,31,51,.55), transparent);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+    }
+
+    .skill-card {
+      min-height: 187px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(17,26,45,.72);
+      transition: border-color .18s ease, transform .18s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(102,228,220,.4);
+    }
+
+    .skill-number {
+      color: var(--cyan);
+      font: 700 .75rem ui-monospace, monospace;
+    }
+
+    .skill-card h3 {
+      margin: 14px 0 8px;
+      font-size: 1.03rem;
+      line-height: 1.35;
+      letter-spacing: -.02em;
+    }
+
+    .skill-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .83rem;
+      line-height: 1.55;
+    }
+
+    .skill-card a {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--cyan);
+      font-size: .78rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+
+    .skill-card a:hover { text-decoration: underline; }
+
+    .proof-pending {
+      display: inline-block;
+      margin-top: 12px;
+      color: #b7c3d6;
+      font-size: .74rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .project-card {
+      display: flex;
+      min-height: 336px;
+      flex-direction: column;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(150deg, rgba(21,31,52,.96), rgba(15,24,41,.93));
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgba(102,228,220,.23);
+      border-radius: 13px;
+      color: var(--cyan);
+      background: rgba(102,228,220,.07);
+    }
+
+    .project-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .project-type {
+      color: var(--muted);
+      font-size: .68rem;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .project-card h3 {
+      margin: 24px 0 9px;
+      font-size: 1.24rem;
+      line-height: 1.25;
+      letter-spacing: -.035em;
+    }
+
+    .project-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 18px;
+    }
+
+    .project-tags span {
+      padding: 5px 8px;
+      border-radius: 7px;
+      color: #b9c9dd;
+      background: rgba(255,255,255,.055);
+      font-size: .68rem;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      margin-top: auto;
+      padding-top: 23px;
+      color: var(--cyan);
+      font-size: .84rem;
+      font-weight: 780;
+      text-decoration: none;
+    }
+
+    .project-link:hover { color: #a1f4ec; }
+
+    .project-link svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .project-note {
+      margin: 17px 0 0;
+      color: #8192aa;
+      font-size: .75rem;
+    }
+
+    .watch-layout {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 22px;
+    }
+
+    .watch-copy { padding: 30px; }
+    .watch-copy p { color: var(--muted); }
+
+    .watch-topics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .topic-card {
+      display: flex;
+      min-height: 175px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(17,26,45,.72);
+    }
+
+    .topic-symbol {
+      color: var(--cyan);
+      font: 700 1.25rem ui-monospace, monospace;
+    }
+
+    .topic-card h3 {
+      margin: 20px 0 5px;
+      font-size: .98rem;
+    }
+
+    .topic-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .76rem;
+    }
+
+    .topic-card small {
+      color: #91a1b8;
+      font-size: .68rem;
+    }
+
+    .contact-section { padding-bottom: 64px; }
+
+    .contact-card {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 28px;
+      padding: clamp(28px, 6vw, 56px);
+      border: 1px solid rgba(102,228,220,.23);
+      border-radius: 28px;
+      background: linear-gradient(115deg, rgba(24,62,76,.72), rgba(18,30,50,.92) 60%);
+    }
+
+    .contact-card::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: 12%;
+      top: -180px;
+      border: 1px solid rgba(102,228,220,.15);
+      border-radius: 50%;
+      box-shadow: 0 0 0 28px rgba(102,228,220,.025), 0 0 0 58px rgba(102,228,220,.02);
+      pointer-events: none;
+    }
+
+    .contact-card h2 {
+      max-width: 700px;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+    }
+
+    .contact-card p {
+      max-width: 620px;
+      margin: 13px 0 0;
+      color: #bac9d9;
+    }
+
+    .contact-action {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .email {
+      color: var(--cyan);
+      font-size: .9rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .email:hover { text-decoration: underline; }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 24px 0 34px;
+      border-top: 1px solid var(--line);
+      color: #8190a8;
+      font-size: .76rem;
+    }
+
+    .footer a {
+      color: #aebbd0;
+      text-decoration: none;
+    }
+
+    .footer a:hover { color: var(--cyan); }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .network-card { max-width: 590px; }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .project-card:last-child {
+        grid-column: 1 / -1;
+        min-height: 290px;
+      }
+      .about-grid,
+      .watch-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 650px) {
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+
+      .nav {
+        min-height: 68px;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        gap: 18px;
+        overflow-x: auto;
+        padding-bottom: 3px;
+        scrollbar-width: none;
+      }
+
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a { flex: 0 0 auto; font-size: .8rem; }
+      .nav-links .nav-contact { padding: 6px 12px; }
+      .hero { padding-top: 54px; }
+      .hero-grid { gap: 36px; }
+      h1 { font-size: clamp(2.55rem, 12vw, 4rem); }
+      .network-card { min-height: auto; padding: 18px; }
+      .stats { margin-top: 30px; }
+      .stat { padding-left: 10px; }
+      .stat strong { font-size: 1.1rem; }
+      .stat span { font-size: .68rem; }
+      section { padding: 62px 0; }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .skills-grid,
+      .projects-grid,
+      .watch-topics { grid-template-columns: 1fr; }
+
+      .project-card,
+      .project-card:last-child {
+        min-height: 300px;
+        grid-column: auto;
+      }
+
+      .contact-card { grid-template-columns: 1fr; }
+      .contact-action { align-items: flex-start; }
+      .footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+
+    @media print {
+      :root {
+        color-scheme: light;
+        --bg: #fff;
+        --text: #142033;
+        --muted: #4a576a;
+        --surface: #fff;
+      }
+
+      body {
+        background: #fff;
+        color: #142033;
+      }
+
+      .topbar {
+        position: static;
+        background: #fff;
+      }
+
+      .nav-links,
+      .actions,
+      .project-link,
+      .contact-action .button { display: none; }
+
+      .panel,
+      .skill-card,
+      .project-card,
+      .topic-card,
+      .network-card,
+      .contact-card {
+        background: #fff;
+        box-shadow: none;
+        border-color: #ccd4de;
+      }
+
+      .terminal {
+        background: #f4f7fa;
+        color: #34445a;
+      }
+
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#accueil" aria-label="Karim Touati, accueil">
+        <span class="brand-mark">KT</span>
+        <span>Karim Touati <span>· Portfolio</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#parcours">Parcours</a>
+        <a href="#competences">Compétences</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#veille">Veille</a>
+        <a class="nav-contact" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">BTS SIO · option SISR · 2026—2028</div>
+
+          <h1 id="hero-title">
+            Des infrastructures solides,<br>
+            <em>un vrai sens du service.</em>
+          </h1>
+
+          <p class="hero-copy">
+            Je m’appelle <strong>Karim Touati</strong>. Après
+            <strong>22 ans dans le secteur des pompes funèbres</strong>,
+            j’ai choisi une reconversion vers l’informatique. Étudiant en
+            première année de BTS SIO, option SISR, je recherche une entreprise
+            pour poursuivre ma formation en alternance.
+          </p>
+
+          <div class="actions">
+            <a class="button button-primary" href="#realisations">
+              Découvrir mes réalisations
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor"
+                  stroke-width="1.8" stroke-linecap="round"
+                  stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="button button-secondary" href="mailto:karimo94450@hotmail.fr">
+              Me contacter
+            </a>
+          </div>
+
+          <div class="hero-note">
+            <span class="pulse" aria-hidden="true"></span>
+            Recherche active d’une entreprise d’accueil
+          </div>
+
+          <div class="stats" aria-label="Repères de parcours">
+            <div class="stat">
+              <strong>22 ans</strong>
+              <span>d’expérience professionnelle</span>
+            </div>
+            <div class="stat">
+              <strong>2026—28</strong>
+              <span>promotion BTS SIO</span>
+            </div>
+            <div class="stat">
+              <strong>SISR</strong>
+              <span>systèmes &amp; réseaux</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="network-card" aria-label="Illustration d’une infrastructure réseau">
+          <div class="network-head">
+            <span>Lab réseau · schéma logique</span>
+            <span class="live-label">En apprentissage</span>
+          </div>
+
+          <svg class="topology" viewBox="0 0 460 260" role="img"
+               aria-labelledby="topology-title topology-desc">
+            <title id="topology-title">Schéma d’un réseau local</title>
+            <desc id="topology-desc">
+              Un routeur relié à un commutateur, à un serveur et à deux postes de travail.
+            </desc>
+
+            <defs>
+              <linearGradient id="wire" x1="0" x2="1">
+                <stop stop-color="#66e4dc" stop-opacity=".22"/>
+                <stop offset="1" stop-color="#8db4ff" stop-opacity=".7"/>
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <g fill="none" stroke="url(#wire)" stroke-width="2">
+              <path d="M230 64v54M230 118H112v48M230 118h118v48M112 166v35M348 166v35"/>
+              <path d="M112 166h236" stroke-dasharray="4 7" opacity=".55"/>
+            </g>
+
+            <g fill="#66e4dc" opacity=".85" filter="url(#glow)">
+              <circle cx="230" cy="118" r="3"/>
+              <circle cx="112" cy="166" r="3"/>
+              <circle cx="348" cy="166" r="3"/>
+            </g>
+
+            <g>
+              <rect x="178" y="21" width="104" height="44" rx="12"
+                    fill="#182941" stroke="#66e4dc" stroke-opacity=".55"/>
+              <path d="M197 42h17m8 0h8m8 0h8m8 0h8"
+                    stroke="#66e4dc" stroke-width="2" stroke-linecap="round"/>
+              <text class="diagram-label" x="230" y="83" text-anchor="middle">
+                Routeur
+              </text>
+
+              <rect x="178" y="98" width="104" height="41" rx="11"
+                    fill="#1a2b44" stroke="#8db4ff" stroke-opacity=".55"/>
+              <path d="M197 118h66m-58-7v14m14-14v14m14-14v14m14-14v14"
+                    stroke="#8db4ff" stroke-width="1.5" stroke-linecap="round"/>
+              <text class="diagram-label" x="230" y="157" text-anchor="middle">
+                Commutateur
+              </text>
+
+              <rect x="58" y="166" width="108" height="47" rx="11"
+                    fill="#182941" stroke="#66e4dc" stroke-opacity=".38"/>
+              <path d="M73 180h15v14H73zm4 18h7m-3.5-4v4"
+                    fill="none" stroke="#66e4dc" stroke-width="1.5"/>
+              <text class="diagram-label" x="124" y="187" text-anchor="middle">
+                Poste client
+              </text>
+              <text class="diagram-small" x="124" y="202" text-anchor="middle">
+                support utilisateur
+              </text>
+
+              <rect x="294" y="166" width="108" height="47" rx="11"
+                    fill="#182941" stroke="#8db4ff" stroke-opacity=".42"/>
+              <path d="M308 177h15v8h-15zm0 12h15v8h-15m4-16v2m6-2v2m-6 12v2m6-2v2"
+                    fill="none" stroke="#8db4ff" stroke-width="1.4"/>
+              <text class="diagram-label" x="359" y="187" text-anchor="middle">
+                Serveur
+              </text>
+              <text class="diagram-small" x="359" y="202" text-anchor="middle">
+                services &amp; données
+              </text>
+            </g>
+          </svg>
+
+          <div class="terminal" aria-label="Exemple de sortie de terminal">
+            <div><span class="prompt">karim@sisr:~$</span> traceroute ma-voie</div>
+            <div>1&nbsp; écoute &amp; expérience utilisateur</div>
+            <div>2&nbsp; diagnostic &amp; méthode</div>
+            <div><span class="ok">✓</span> destination : systèmes et réseaux</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="parcours" aria-labelledby="parcours-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">Mon parcours</div>
+            <h2 id="parcours-title">Une reconversion construite sur l’expérience.</h2>
+          </div>
+          <p class="section-intro">
+            Un nouveau métier, avec des bases déjà solides : écoute, rigueur
+            et sens des responsabilités.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="panel about-copy">
+            <p>
+              Après <strong>22 années dans les pompes funèbres</strong>, j’ai
+              décidé de transformer ma passion pour les réseaux et
+              l’informatique en projet professionnel. J’ai intégré le
+              <strong>BTS Services Informatiques aux Organisations, option
+              Solutions d’infrastructure, systèmes et réseaux (SISR)</strong>,
+              promotion 2026–2028.
+            </p>
+            <p>
+              Je souhaite aujourd’hui rejoindre une entreprise en alternance
+              pour apprendre au contact du terrain, contribuer au support et
+              participer à la gestion d’infrastructures fiables.
+            </p>
+            <div class="qualities" aria-label="Qualités professionnelles">
+              <span class="chip">Écoute</span>
+              <span class="chip">Rigueur</span>
+              <span class="chip">Discrétion</span>
+              <span class="chip">Gestion des priorités</span>
+              <span class="chip">Sens du service</span>
+            </div>
+          </article>
+
+          <aside class="panel transfer-card">
+            <div>
+              <div class="quote-mark" aria-hidden="true">“</div>
+              <blockquote>
+                La technique compte. La confiance et la qualité de l’accompagnement aussi.
+              </blockquote>
+            </div>
+            <footer>
+              Des réflexes acquis pendant 22 ans, que j’apporte dans ma reconversion.
+            </footer>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-section" id="competences"
+             aria-labelledby="competences-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">Référentiel BTS SIO</div>
+            <h2 id="competences-title">Compétences et preuves.</h2>
+          </div>
+          <p class="section-intro">
+            Les réalisations ci-dessous illustrent les compétences déjà travaillées.
+            Les autres preuves seront ajoutées au fil de la formation.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <span class="skill-number">01 / PARC</span>
+            <h3>Gérer le patrimoine informatique</h3>
+            <p>Recenser les besoins et comparer des solutions pour un parc de postes.</p>
+            <a href="#projet-parc">Voir l’étude de renouvellement →</a>
+          </article>
+
+          <article class="skill-card">
+            <span class="skill-number">02 / SUPPORT</span>
+            <h3>Répondre aux incidents et aux demandes</h3>
+            <p>Observer, tester, diagnostiquer et rendre compte d’une intervention.</p>
+            <a href="#projet-diagnostic">Voir la situation de diagnostic →</a>
+          </article>
+
+          <article class="skill-card">
+            <span class="skill-number">03 / PRÉSENCE</span>
+            <h3>Développer la présence en ligne</h3>
+            <p>Présenter un parcours et des réalisations avec une page web accessible.</p>
+            <a href="#accueil">Voir ce portfolio →</a>
+          </article>
+
+          <article class="skill-card">
+            <span class="skill-number">04 / PROJET</span>
+            <h3>Travailler en mode projet</h3>
+            <p>Comparer des scénarios, tenir compte des contraintes et argumenter un choix.</p>
+            <a href="#projet-parc">Voir l’étude de renouvellement →</a>
+          </article>
+
+          <article class="skill-card">
+            <span class="skill-number">05 / SERVICE</span>
+            <h3>Mettre à disposition un service informatique</h3>
+            <p>Préparer et configurer un poste de travail pour son utilisateur.</p>
+            <a href="#projet-poste">Voir la préparation de poste →</a>
+          </article>
+
+          <article class="skill-card">
+            <span class="skill-number">06 / PROGRESSION</span>
+            <h3>Organiser son développement professionnel</h3>
+            <p>La veille est structurée autour des sujets SISR et reste à alimenter par mes analyses.</p>
+            <a href="#veille">Accéder à ma veille →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="realisations" aria-labelledby="realisations-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">Sélection de travaux</div>
+            <h2 id="realisations-title">Réalisations.</h2>
+          </div>
+          <p class="section-intro">
+            Des situations autour du support, des systèmes et du choix d’infrastructures.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card" id="projet-poste">
+            <div class="project-top">
+              <span class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3.5" y="4.5" width="17" height="12" rx="2"
+                        stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M8 20h8m-4-3v3m-5-9 2.5 2.5L16 9"
+                        stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="project-type">Systèmes · Support</span>
+            </div>
+            <h3>Préparer un poste pour une nouvelle utilisatrice</h3>
+            <p>
+              Sauvegarde des données, réinstallation de Windows 11, intégration
+              au domaine, configuration des accès et mise à jour de l’inventaire GLPI.
+            </p>
+            <div class="project-tags">
+              <span>Windows 11</span>
+              <span>Active Directory</span>
+              <span>GLPI</span>
+            </div>
+            <a class="project-link"
+               href="https://karimo59260.github.io/tp-situation-r%C3%A9el.md"
+               target="_blank" rel="noreferrer">
+              Lire la fiche de situation
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round"
+                      stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </article>
+
+          <article class="project-card" id="projet-diagnostic">
+            <div class="project-top">
+              <span class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M4 13h4l2.2-6 3.6 11 2.2-5H20"
+                        stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="9" stroke="currentColor"
+                          stroke-width="1.5" opacity=".55"/>
+                </svg>
+              </span>
+              <span class="project-type">Diagnostic · Matériel</span>
+            </div>
+            <h3>Diagnostiquer des redémarrages répétés</h3>
+            <p>
+              Une démarche de recherche de panne mêlant journaux Windows,
+              tests mémoire, inspection du poste et mesure de consommation
+              avant le remplacement de l’alimentation.
+            </p>
+            <div class="project-tags">
+              <span>Dépannage</span>
+              <span>Windows</span>
+              <span>Matériel</span>
+            </div>
+            <a class="project-link"
+               href="https://karimo59260.github.io/situation-03.html"
+               target="_blank" rel="noreferrer">
+              Consulter la situation
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round"
+                      stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </article>
+
+          <article class="project-card" id="projet-parc">
+            <div class="project-top">
+              <span class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3.5" y="4" width="7" height="6" rx="1.4"
+                        stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="13.5" y="4" width="7" height="6" rx="1.4"
+                        stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="8.5" y="14" width="7" height="6" rx="1.4"
+                        stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M7 10v2h10v-2m-5 2v2" stroke="currentColor"
+                        stroke-width="1.6" stroke-linecap="round"
+                        stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="project-type">Étude de parc · Projet</span>
+            </div>
+            <h3>Renouveler un parc de 40 postes</h3>
+            <p>
+              Comparer plusieurs scénarios sur cinq ans, tenir compte des usages
+              de chaque équipe et proposer une solution mixte dans le budget d’investissement.
+            </p>
+            <div class="project-tags">
+              <span>Inventaire</span>
+              <span>Coût total</span>
+              <span>Planification</span>
+            </div>
+            <a class="project-link"
+               href="https://karimo59260.github.io/renouvellement-parc-roanne.md"
+               target="_blank" rel="noreferrer">
+              Lire l’étude complète
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round"
+                      stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </article>
+        </div>
+
+        <p class="project-note">
+          Les liens ouvrent les fiches détaillées hébergées sur mon espace GitHub Pages.
+        </p>
+      </div>
+    </section>
+
+    <section id="veille" aria-labelledby="veille-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker">Apprendre en continu</div>
+            <h2 id="veille-title">Veille technologique.</h2>
+          </div>
+          <p class="section-intro">
+            Une rubrique dédiée aux sujets que je souhaite suivre et analyser au fil de ma formation.
+          </p>
+        </div>
+
+        <div class="watch-layout">
+          <article class="panel watch-copy">
+            <div class="eyebrow">SISR · veille en cours</div>
+            <p>
+              Je publierai ici les sources consultées, la date de lecture et
+              ce que j’en retiens. Cette présentation laisse la place à de
+              vraies synthèses personnelles plutôt qu’à une simple liste de liens.
+            </p>
+          </article>
+
+          <div class="watch-topics" aria-label="Thèmes de veille à développer">
+            <article class="topic-card">
+              <div>
+                <span class="topic-symbol">01</span>
+                <h3>Réseaux</h3>
+                <p>Infrastructure, adressage et évolution des réseaux.</p>
+              </div>
+              <small>Prochaine synthèse à ajouter</small>
+            </article>
+
+            <article class="topic-card">
+              <div>
+                <span class="topic-symbol">02</span>
+                <h3>Systèmes</h3>
+                <p>Administration et disponibilité des services.</p>
+              </div>
+              <small>Prochaine synthèse à ajouter</small>
+            </article>
+
+            <article class="topic-card">
+              <div>
+                <span class="topic-symbol">03</span>
+                <h3>Cybersécurité</h3>
+                <p>Bonnes pratiques et protection des environnements.</p>
+              </div>
+              <small>Prochaine synthèse à ajouter</small>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact"
+             aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-card">
+          <div>
+            <div class="section-kicker">Alternance · promotion 2026—2028</div>
+            <h2 id="contact-title">À la recherche d’une entreprise d’accueil.</h2>
+            <p>
+              Vous recrutez un alternant en systèmes et réseaux ? Je serais heureux
+              d’échanger sur mon parcours, ma motivation et les besoins de votre équipe.
+            </p>
+          </div>
+
+          <div class="contact-action">
+            <a class="button button-primary" href="mailto:karimo94450@hotmail.fr">
+              Écrire à Karim
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 6.5h16v11H4z" stroke="currentColor"
+                      stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="m5 7 7 6 7-6" stroke="currentColor"
+                      stroke-width="1.7" stroke-linecap="round"
+                      stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="email" href="mailto:karimo94450@hotmail.fr">
+              karimo94450@hotmail.fr
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Karim Touati · BTS SIO SISR · promotion 2026–2028</span>
+    <span>
+      Portfolio réalisé dans le cadre de ma formation ·
+      <a href="#accueil">Retour en haut ↑</a>
+    </span>
+  </footer>
+</body>
+</html>
