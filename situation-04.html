@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Situation professionnelle BTS SIO SISR : passage de Windows Famille à Windows Éducation pour disposer d’Hyper-V et réaliser le TP de virtualisation.">
+  <title>Passer à Windows Éducation pour utiliser Hyper-V — Karim Touati</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; max-width: 760px; margin: 0 auto;
+           padding: 24px 16px 64px; line-height: 1.6; color: #1a1a1a; }
+    a.retour { color: #0F766E; text-decoration: none; font-weight: 600; }
+    h1 { font-size: 1.7rem; margin: 18px 0 4px; }
+    .meta { color: #555; margin: 0 0 24px; font-size: .95rem; }
+    h2 { margin-top: 32px; font-size: 1.15rem; color: #0F766E;
+         border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid #e3e3e3; vertical-align: top; }
+    th { background: #F4F7F6; }
+    .competences { margin-top: 36px; background: #F4F7F6; border-left: 4px solid #0F766E;
+                   padding: 12px 16px; }
+    .competences ul { margin: 6px 0 0; padding-left: 20px; }
+  </style>
+</head>
+<body>
+
+  <p><a class="retour" href="index.html">&larr; Retour au portfolio</a></p>
+
+  <h1>Passer à Windows Éducation pour utiliser Hyper-V</h1>
+  <p class="meta">Poste personnel (PC portable Gigabyte A16) — avant le TP de virtualisation — option SISR</p>
+
+  <h2>Contexte</h2>
+  <p>En BTS SIO à MyDigitalSchool Lille, le TP de virtualisation demande de monter des machines
+     virtuelles Windows et Linux sous Hyper-V. Chez moi, j'utilisais VirtualBox sur mon PC portable
+     Gigabyte A16, livré avec Windows 11 Famille.</p>
+
+  <h2>Problématique</h2>
+  <p>Hyper-V n'est pas disponible dans l'édition Famille de Windows : il faut une édition
+     Professionnelle, Entreprise ou Éducation. Sans changer d'édition, je ne pouvais pas réaliser
+     le TP sur mon propre poste. L'école fournit une licence Windows Éducation à ses étudiants.</p>
+
+  <h2>Démarche</h2>
+  <ol>
+    <li>J'ai vérifié que l'édition Famille ne permettait pas d'utiliser Hyper-V.</li>
+    <li>J'ai récupéré ma clé de produit Windows Éducation sur le portail <strong>Azure Dev Tools for Teaching</strong>, avec mon compte étudiant de l'école.</li>
+    <li>J'ai changé l'édition sans réinstaller Windows : <strong>Paramètres &gt; Système &gt; Activation &gt; Modifier la clé de produit</strong>, saisie de la clé Éducation, puis redémarrage.</li>
+    <li>Après le redémarrage, Windows est passé en édition Éducation, avec mes fichiers et mes logiciels toujours en place.</li>
+    <li>J'ai activé Hyper-V sur le poste, puis j'ai pu commencer le TP de virtualisation.</li>
+  </ol>
+
+  <h2>Outils mobilisés</h2>
+  <ul>
+    <li>Azure Dev Tools for Teaching — portail étudiant Microsoft</li>
+    <li>Paramètres Windows — Activation, modification de la clé de produit</li>
+    <li>Windows 11 Éducation — licence fournie par l'école</li>
+    <li>Hyper-V — hyperviseur intégré à Windows</li>
+  </ul>
+
+  <h2>Précautions prises</h2>
+  <p>J'ai utilisé une clé officielle, obtenue par le portail Microsoft de l'école, et j'ai choisi le
+     changement de clé plutôt qu'une réinstallation complète, car cette méthode conserve les fichiers
+     et les logiciels. En revanche, je n'ai fait ni sauvegarde ni point de restauration avant le
+     changement : c'est une limite que je corrige pour la suite (voir le bilan).</p>
+
+  <h2>Résultats</h2>
+  <table>
+    <thead>
+      <tr><th>Élément</th><th>Avant</th><th>Après</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Édition de Windows</td><td>Windows 11 Famille</td><td>Windows 11 Éducation, activé</td></tr>
+      <tr><td>Hyper-V</td><td>Indisponible</td><td>Disponible et activé</td></tr>
+      <tr><td>Fichiers et logiciels</td><td>Sur le poste</td><td>Conservés, sans réinstallation</td></tr>
+      <tr><td>TP de virtualisation</td><td>Impossible sur mon poste</td><td>Réalisé : une VM Ubuntu Server et une VM Windows 11</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Bilan personnel</h2>
+  <p>J'ai découvert que les éditions de Windows n'offrent pas les mêmes fonctionnalités : l'édition
+     Famille n'a pas Hyper-V, alors que les éditions professionnelles l'incluent. Le changement de clé
+     s'est bien passé, mais j'ai pris un risque en ne sauvegardant rien avant. La prochaine fois,
+     je ferai une sauvegarde de mes fichiers et un point de restauration avant toute modification
+     du système, comme je le ferais sur le poste d'un utilisateur en entreprise.</p>
+
+  <div class="competences">
+    <strong>Compétences mobilisées</strong>
+    <ul>
+      <li>Gérer le patrimoine informatique</li>
+      <li>Répondre aux incidents et aux demandes d'assistance et d'évolution</li>
+      <li>Organiser son développement professionnel</li>
+    </ul>
+  </div>
+
+</body>
+</html>
