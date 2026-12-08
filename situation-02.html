@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Situation n° 1 — titre — Prénom Nom</title>
+  <title>Situation n° 2 — Préparer un poste pour une nouvelle utilisatrice — Karim Touati</title>
   <style>
     body { font-family: system-ui, Arial, sans-serif; max-width: 760px; margin: 0 auto;
            padding: 24px 16px 64px; line-height: 1.6; color: #1a1a1a; }
@@ -12,6 +12,9 @@
     .meta { color: #555; margin: 0 0 24px; font-size: .95rem; }
     h2 { margin-top: 32px; font-size: 1.15rem; color: #0F766E;
          border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid #e3e3e3; vertical-align: top; }
+    th { background: #F4F7F6; }
     .competences { margin-top: 36px; background: #F4F7F6; border-left: 4px solid #0F766E;
                    padding: 12px 16px; }
     .competences ul { margin: 6px 0 0; padding-left: 20px; }
@@ -21,40 +24,70 @@
 
   <p><a class="retour" href="index.html">&larr; Retour au portfolio</a></p>
 
-  <h1>Titre de la situation</h1>
-  <p class="meta">Lieu ou contexte (anonymisé) — période — option SISR / SLAM</p>
+  <h1>Préparer un poste pour une nouvelle utilisatrice</h1>
+  <p class="meta">PME de 45 postes, alternance au service informatique — mars 2026 — option SISR</p>
 
   <h2>Contexte</h2>
-  <p>Où, quand, pour qui. Trois lignes.</p>
+  <p>Je suis en alternance dans le service informatique d'une PME de 45 postes. En mars, on m'a
+     annoncé l'arrivée d'une assistante commerciale et demandé de préparer son poste pour le
+     lundi suivant à 9 h.</p>
 
   <h2>Problématique</h2>
-  <p>Le problème posé, daté et mesuré. Depuis quand ? Qui était gêné, et à quel point ?</p>
+  <p>Le poste à préparer était un ordinateur portable rendu trois semaines plus tôt par un ancien
+     salarié, avec ses documents encore dessus. J'avais deux façons de procéder : réinitialiser
+     directement le poste, plus rapide mais avec la perte de ces documents, ou tout sauvegarder
+     avant de réinstaller. J'ai choisi la seconde pour sécuriser les données.</p>
 
   <h2>Démarche</h2>
-  <p>Ce que vous avez testé, dans l'ordre. Ce que vous avez écarté, et sur quel critère.
-     C'est le bloc que le jury lit le plus attentivement.</p>
+  <ol>
+    <li>J'ai copié les documents présents sur le poste vers le <strong>serveur de fichiers</strong> et envoyé une copie au responsable.</li>
+    <li>J'ai préparé une clé USB d'installation avec l'<strong>outil de création de support</strong> de Microsoft, puis réinstallé Windows 11.</li>
+    <li>J'ai installé les logiciels standards de l'entreprise.</li>
+    <li>J'ai joint le poste au <strong>domaine</strong> et créé le compte de l'utilisatrice dans <strong>Active Directory</strong>, avec les droits du groupe commerce.</li>
+    <li>J'ai ajouté l'imprimante réseau.</li>
+    <li>J'ai mis à jour la fiche du poste dans <strong>GLPI</strong> avec son numéro de série et son nouveau nom de machine.</li>
+    <li>À son arrivée, j'ai communiqué son mot de passe à l'utilisatrice et lui ai demandé de le changer.</li>
+  </ol>
 
   <h2>Outils mobilisés</h2>
   <ul>
-    <li>Outil ou matériel — version</li>
-    <li>Outil ou matériel — version</li>
+    <li>Outil de création de support Windows 11 — Microsoft</li>
+    <li>Clé USB d'installation</li>
+    <li>Active Directory — comptes et groupes</li>
+    <li>GLPI — 10.0, inventaire du parc</li>
+    <li>Serveur de fichiers de l'entreprise</li>
   </ul>
 
   <h2>Précautions prises</h2>
-  <p>Sauvegarde, test de restauration, fenêtre d'intervention, information des utilisateurs,
-     décharge électrostatique… ce que vous avez protégé avant d'agir.</p>
+  <p>Avant d'effacer quoi que ce soit, j'ai sauvegardé les documents de l'ancien salarié sur le
+     serveur de fichiers et transmis une copie au responsable. J'ai aussi demandé à l'utilisatrice
+     de changer son mot de passe dès sa première connexion, pour qu'elle soit la seule à le connaître.</p>
 
   <h2>Résultats</h2>
-  <p>Un avant, un après, un chiffre : un débit, une durée, une température, un nombre de postes
-     ou de tickets.</p>
+  <table>
+    <thead>
+      <tr><th>Élément</th><th>Avant</th><th>Après</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Données de l'ancien salarié</td><td>1,2 Go sur le portable</td><td>Sauvegardées sur le serveur, puis effacées du poste</td></tr>
+      <tr><td>Compte utilisateur</td><td>Ancien compte du salarié</td><td>Supprimé, nouveau compte dans le groupe commerce</td></tr>
+      <tr><td>Système</td><td>Installation de l'ancien salarié</td><td>Windows 11 réinstallé, poste joint au domaine</td></tr>
+      <tr><td>Inventaire GLPI</td><td>Fiche à l'ancien nom</td><td>Numéro de série et nouveau nom de machine</td></tr>
+      <tr><td>Disponibilité</td><td>Poste rendu par l'ancien salarié</td><td>Opérationnel le lundi à 9 h</td></tr>
+    </tbody>
+  </table>
 
   <h2>Bilan personnel</h2>
-  <p>Une limite assumée, un apprentissage, et ce que vous feriez autrement demain.</p>
+  <p>En supprimant les fichiers, je me suis rendu compte que j'aurais dû vérifier la licence Office
+     avant de réinstaller : j'ai perdu 40 minutes à la retrouver dans le portail d'administration.
+     La prochaine fois, je noterai les licences du poste avant toute réinstallation.</p>
 
   <div class="competences">
     <strong>Compétences mobilisées</strong>
     <ul>
-      <li>Compétence du bloc U5 concernée</li>
+      <li>Gérer le patrimoine informatique</li>
+      <li>Mettre à disposition des utilisateurs un service informatique</li>
+      <li>Répondre aux incidents et aux demandes d'assistance et d'évolution</li>
     </ul>
   </div>
 
