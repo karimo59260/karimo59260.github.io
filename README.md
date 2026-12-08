@@ -16,12 +16,12 @@ Le site est une seule page d'accueil (`index.html`) organisée en cinq rubriques
 
 | Fichier | Sujet | Domaine |
 | --- | --- | --- |
+| `situation-02.html` | Préparer un poste pour une nouvelle utilisatrice | Systèmes, support |
 | `situation-03.html` | Diagnostiquer des redémarrages répétés | Diagnostic, matériel |
 | `situation-04.html` | Monter une maquette de virtualisation sous Hyper-V | Virtualisation, systèmes |
 | `renouvellement-parc-roanne.md` | Renouveler un parc de 40 postes | Étude de parc, projet |
-| `tp-situation-réel.md` | Préparer un poste pour une nouvelle utilisatrice | Systèmes, support |
 
-Les fichiers `situation-01.html`, `situation-02.html` et `tp-camille.md` viennent du modèle de départ : ce sont des exemples, pas des travaux personnels.
+Les fichiers `situation-01.html` et `tp-camille.md` viennent du modèle de départ : ce sont des exemples, pas des travaux personnels.
 
 ## Organisation du dépôt
 
