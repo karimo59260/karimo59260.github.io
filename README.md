@@ -1,47 +1,50 @@
-# Modèle de portfolio — BTS SIO, épreuve E5
+# Portfolio BTS SIO SISR — Karim Touati
 
-Ce dépôt est un **modèle**. Ne travaillez pas dedans : cliquez sur **Use this template**, puis **Create a new repository**.
+Portfolio professionnel réalisé pour l'épreuve E5 du BTS SIO, option SISR (solutions d'infrastructure, systèmes et réseaux).
 
-Rendu du modèle : https://sebastienconfrere.github.io/portfolio-bts-sio-modele
+**Voir le site : https://karimo59260.github.io**
 
-## En quatre étapes
+## Qui suis-je
 
-1. **Use this template** > *Create a new repository*.
-2. Nommez votre dépôt **exactement** `votrepseudo.github.io` (votre pseudo GitHub, en minuscules) et laissez-le **Public**.
-3. Onglet **Settings > Pages** : source *Deploy from a branch*, branche `main`, dossier `/ (root)`, puis **Save**.
-4. Attendez 1 à 3 minutes, ouvrez `https://votrepseudo.github.io`, puis déposez l'adresse dans le devoir Teams.
+Après 22 ans comme chauffeur porteur, je me reconvertis dans l'informatique. Je prépare le BTS SIO option SISR à MyDigitalSchool Lille (2026–2028) et je cherche une alternance de 18 mois dans la métropole lilloise, avec pour objectif le métier d'administrateur systèmes et réseaux.
 
-## Comment modifier une page
+## Contenu du site
 
-1. Cliquez sur le fichier (`index.html` ou `situation-01.html`).
-2. Cliquez le **crayon** en haut à droite du fichier.
-3. Modifiez **uniquement le texte entre les chevrons**. `<h1>Titre de la situation</h1>` devient `<h1>Remplacement d'une carte mère</h1>` : on ne touche ni au `<h1>` ni au `</h1>`.
-4. Bouton vert **Commit changes**, puis **Commit changes** dans la fenêtre qui s'ouvre.
-5. Attendez 1 à 3 minutes et rechargez votre adresse.
+Le site est une seule page d'accueil (`index.html`) organisée en cinq rubriques : Parcours, Compétences, Réalisations, Veille technologique et Contact.
 
-Page cassée ? Onglet **History** du fichier, ouvrez la version précédente et restaurez-la. Rien n'est jamais perdu.
+## Situations professionnelles
+
+| Fichier | Sujet | Domaine |
+| --- | --- | --- |
+| `situation-03.html` | Diagnostiquer des redémarrages répétés | Diagnostic, matériel |
+| `situation-04.html` | Monter une maquette de virtualisation sous Hyper-V | Virtualisation, systèmes |
+| `renouvellement-parc-roanne.md` | Renouveler un parc de 40 postes | Étude de parc, projet |
+| `tp-situation-réel.md` | Préparer un poste pour une nouvelle utilisatrice | Systèmes, support |
+
+Les fichiers `situation-01.html`, `situation-02.html` et `tp-camille.md` viennent du modèle de départ : ce sont des exemples, pas des travaux personnels.
+
+## Organisation du dépôt
+
+```
+karimo59260.github.io/
+├── index.html          page d'accueil du portfolio
+├── situation-XX.html   une page par situation professionnelle
+├── *.md                comptes rendus de TP en Markdown
+└── README.md           ce fichier
+```
+
+## Technologies
+
+- HTML et CSS, sans framework
+- GitHub Pages pour l'hébergement : chaque modification sur la branche `main` est publiée en 1 à 3 minutes
 
 ## Ajouter une situation
 
-Ouvrez `situation-01.html`, bouton **Raw**, sélectionnez tout et copiez. Puis **Add file > Create new file**, nommez le fichier `situation-02.html`, collez, modifiez, commit. Ajoutez enfin la ligne correspondante dans la rubrique *Réalisations* de `index.html`, en copiant celle qui existe déjà.
+1. Copier une situation existante, par exemple `situation-04.html`, sous le nom `situation-05.html`.
+2. Remplacer le texte entre les balises : contexte, problématique, démarche, outils, précautions, résultats, bilan, compétences.
+3. Dans `index.html`, copier une carte de la rubrique Réalisations (un bloc `<article class="project-card">`) et changer son titre, son texte, ses étiquettes et son lien.
+4. Valider avec **Commit changes**, puis vérifier le site après une ou deux minutes.
 
-## Ce que contient le modèle
+## Contact
 
-- `index.html` — la page d'accueil et les cinq rubriques : Parcours, Compétences, Réalisations, Veille, Contact.
-- `situation-01.html` — le modèle d'une situation professionnelle : contexte, problématique, démarche, outils, précautions, résultats, bilan personnel.
-
-## Les règles à respecter
-
-- L'adresse doit s'ouvrir **sans compte ni mot de passe**, et fonctionner jusqu'à la session d'examen 2028.
-- Aucune donnée personnelle superflue : pas d'adresse postale, pas de numéro de téléphone.
-- Aucune donnée d'entreprise identifiable : anonymisez (« une PME de 40 postes », « le site de Roanne »).
-- On ne publie pas un brouillon : la version publiée est une version relue.
-
-## Vous préférez écrire sans balises ?
-
-Un second modèle existe, en Markdown : vous écrivez du texte normal, GitHub fabrique la page.
-
-- Le dépôt : https://github.com/sebastienconfrere/portfolio-bts-sio-modele-markdown
-- Le rendu : https://sebastienconfrere.github.io/portfolio-bts-sio-modele-markdown
-
-Choisissez l'un **ou** l'autre, pas les deux.
+Mes coordonnées sont dans la rubrique Contact du site.
