@@ -16,12 +16,11 @@ Le site est une seule page d'accueil (`index.html`) organisée en cinq rubriques
 
 | Fichier | Sujet | Domaine |
 | --- | --- | --- |
+| `situation-01.html` | Monter une maquette de virtualisation sous Hyper-V | Virtualisation, systèmes |
 | `situation-02.html` | Préparer un poste pour une nouvelle utilisatrice | Systèmes, support |
 | `situation-03.html` | Diagnostiquer des redémarrages répétés | Diagnostic, matériel |
-| `situation-04.html` | Monter une maquette de virtualisation sous Hyper-V | Virtualisation, systèmes |
-| `renouvellement-parc-roanne.md` | Renouveler un parc de 40 postes | Étude de parc, projet |
 
-Les fichiers `situation-01.html` et `tp-camille.md` viennent du modèle de départ : ce sont des exemples, pas des travaux personnels.
+Le fichier `tp-camille.md` vient du modèle de départ : c’est un exemple, pas un travail personnel.
 
 ## Organisation du dépôt
 
@@ -40,7 +39,7 @@ karimo59260.github.io/
 
 ## Ajouter une situation
 
-1. Copier une situation existante, par exemple `situation-04.html`, sous le nom `situation-05.html`.
+1. Copier une situation existante, par exemple `situation-01.html`, sous le nom `situation-04.html`.
 2. Remplacer le texte entre les balises : contexte, problématique, démarche, outils, précautions, résultats, bilan, compétences.
 3. Dans `index.html`, copier une carte de la rubrique Réalisations (un bloc `<article class="project-card">`) et changer son titre, son texte, ses étiquettes et son lien.
 4. Valider avec **Commit changes**, puis vérifier le site après une ou deux minutes.
