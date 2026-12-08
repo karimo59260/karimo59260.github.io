@@ -747,7 +747,7 @@
       .hero-grid { grid-template-columns: 1fr; }
       .network-card { max-width: 590px; }
       .projects-grid { grid-template-columns: 1fr 1fr; }
-      .project-card:last-child {
+      .project-card:last-child:nth-child(odd) {
         grid-column: 1 / -1;
         min-height: 290px;
       }
@@ -1251,6 +1251,46 @@
                href="https://karimo59260.github.io/renouvellement-parc-roanne.md"
                target="_blank" rel="noreferrer">
               Lire l’étude complète
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" stroke="currentColor"
+                      stroke-width="1.8" stroke-linecap="round"
+                      stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </article>
+
+          <article class="project-card" id="projet-hyperv">
+            <div class="project-top">
+              <span class="project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3.5" y="3.5" width="17" height="17" rx="2"
+                        stroke="currentColor" stroke-width="1.6"/>
+                  <rect x="6.5" y="7" width="4.5" height="4" rx="1"
+                        stroke="currentColor" stroke-width="1.5"/>
+                  <rect x="13" y="7" width="4.5" height="4" rx="1"
+                        stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M8.75 11v3.5h6.5V11M12 14.5V17" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round"
+                        stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="project-type">Virtualisation · Systèmes</span>
+            </div>
+            <h3>Monter une maquette sous Hyper-V</h3>
+            <p>
+              Un serveur Ubuntu et un poste Windows 11 virtualisés qui communiquent,
+              exploités avec les points de contrôle et un script PowerShell
+              qui crée une VM en une seule commande.
+            </p>
+            <div class="project-tags">
+              <span>Hyper-V</span>
+              <span>Ubuntu Server</span>
+              <span>PowerShell</span>
+            </div>
+            <a class="project-link"
+               href="https://karimo59260.github.io/situation-04.html"
+               target="_blank" rel="noreferrer">
+              Consulter la situation
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M7 17 17 7M8 7h9v9" stroke="currentColor"
                       stroke-width="1.8" stroke-linecap="round"
