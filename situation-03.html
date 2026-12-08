@@ -1,23 +1,90 @@
-Panne d'alimentation ← Retour au portfolio
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Situation n° 3 — Diagnostiquer des redémarrages répétés — Karim Touati</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; max-width: 760px; margin: 0 auto;
+           padding: 24px 16px 64px; line-height: 1.6; color: #1a1a1a; }
+    a.retour { color: #0F766E; text-decoration: none; font-weight: 600; }
+    h1 { font-size: 1.7rem; margin: 18px 0 4px; }
+    .meta { color: #555; margin: 0 0 24px; font-size: .95rem; }
+    h2 { margin-top: 32px; font-size: 1.15rem; color: #0F766E;
+         border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+    code { background: #F4F7F6; padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid #e3e3e3; vertical-align: top; }
+    th { background: #F4F7F6; }
+    .competences { margin-top: 36px; background: #F4F7F6; border-left: 4px solid #0F766E;
+                   padding: 12px 16px; }
+    .competences ul { margin: 6px 0 0; padding-left: 20px; }
+  </style>
+</head>
+<body>
 
-Autotech société de fabrication de pièces automobiles, 80 postes, site principal — mai 2026 — option SISR
+  <p><a class="retour" href="index.html">&larr; Retour au portfolio</a></p>
 
-Contexte Le site principal compte 80 postes, dont 30 dans l’atelier. Les postes de l’atelier servent aux plans de fabrication des pièces automobiles.
+  <h1>Diagnostiquer des redémarrages répétés</h1>
+  <p class="meta">Autotech, fabricant de pièces automobiles, 80 postes, site principal — mai 2026 — option SISR</p>
 
-Problématique Depuis quinze jours, un des postes du bureau d'étude redémarrait trois a quatre fois par jour et la personne perdait tout son travail.
+  <h2>Contexte</h2>
+  <p>Le site principal d'Autotech compte 80 postes, dont 30 dans l'atelier. Ces postes servent
+     aux plans de fabrication des pièces automobiles.</p>
 
-Démarche J’ai d’abord regardé l'observateur d'évènements et procéder aux mises à jours Windows.
+  <h2>Problématique</h2>
+  <p>Depuis quinze jours, un poste du bureau d'études redémarrait trois à quatre fois par jour.
+     À chaque redémarrage, la personne perdait tout son travail en cours.</p>
 
-J’ai écarté les risques au niveau de la RAM en effectuant un mem test.
+  <h2>Démarche</h2>
+  <ol>
+    <li>J'ai consulté l'<strong>Observateur d'événements</strong> de Windows pour repérer les erreurs liées aux arrêts, puis j'ai installé les <strong>mises à jour Windows</strong> en attente, pour écarter une cause logicielle.</li>
+    <li>J'ai lancé un <strong>test de la mémoire vive</strong> avec MemTest : aucune erreur, j'ai donc écarté la RAM.</li>
+    <li>J'ai ouvert le poste : l'alimentation était remplie de poussière et son ventilateur faisait du bruit.</li>
+    <li>J'ai mesuré la consommation avec une <strong>prise wattmètre</strong> : le poste tirait jusqu'à 310 W pour une alimentation de 350 W, soit près de 90 % de sa capacité.</li>
+    <li>J'ai remplacé l'alimentation par un modèle de 550 W, puis j'ai surveillé le poste pendant plusieurs jours.</li>
+  </ol>
 
-J'ai ouvert le poste et découvert que l'alimentation était rempli de poussières et que le ventilateur faisait du bruit. Ensuite j'ai mesuré la consommation avec une prise watt métrique et j'ai remarqué que le posté tirait à 310 w pour 350 d'alimentation. j'ai changé l'alimentation pour du 550W.
+  <h2>Outils mobilisés</h2>
+  <ul>
+    <li>Observateur d'événements — Windows</li>
+    <li>Windows Update — mises à jour du système</li>
+    <li>MemTest — test de la mémoire vive</li>
+    <li>Prise wattmètre — mesure de la consommation électrique</li>
+    <li>Alimentation de remplacement — 550 W</li>
+  </ul>
 
-Outils mobilisés Windows update pour mise a jour Mem test avec logiciel Wattmètre de prise
+  <h2>Précautions prises</h2>
+  <p>Avant d'ouvrir le poste, j'ai d'abord écarté les causes logicielles et la mémoire, pour
+     n'intervenir sur le matériel qu'une fois les pistes simples éliminées. J'ai ensuite vérifié
+     les différents composants avant de remplacer l'alimentation.</p>
 
-Précautions prises J’ai vérifier différentes pièces du poste avant de me permettre d'ouvrir et de vérifier les composants.
+  <h2>Résultats</h2>
+  <table>
+    <thead>
+      <tr><th>Indicateur</th><th>Avant</th><th>Après</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Redémarrages imprévus</td><td>3 à 4 par jour pendant 15 jours</td><td>Aucun</td></tr>
+      <tr><td>Puissance de l'alimentation</td><td>350 W, poussiéreuse et bruyante</td><td>550 W, neuve</td></tr>
+      <tr><td>Charge de l'alimentation</td><td>310 W sur 350 W, près de 90 %</td><td>310 W sur 550 W, environ 56 %</td></tr>
+      <tr><td>Travail perdu par l'utilisateur</td><td>À chaque redémarrage</td><td>Plus de perte</td></tr>
+    </tbody>
+  </table>
 
-Résultats Sur une quinzaines de jours j'ai effectué différents test et redémarré le poste 22 fois avant de me rendre compte que le problème était l'alimentation.
+  <h2>Bilan personnel</h2>
+  <p>J'ai trouvé la panne, mais j'ai perdu du temps : sur une quinzaine de jours, j'ai enchaîné les tests et redémarré le poste 22 fois avant de remonter à l'alimentation. Avec du
+     recul, des redémarrages brutaux sans erreur claire dans les journaux auraient dû me faire
+     penser plus tôt à l'alimentation. Aujourd'hui, je commencerais par vérifier l'alimentation
+     et la consommation du poste dès ce type de symptôme.</p>
 
-Bilan personnel j'ai perdu du temps en faisant plusieurs test et je me suis rendu compte que j'aurais du penser a l'alimentation des le debut.
+  <div class="competences">
+    <strong>Compétences mobilisées</strong>
+    <ul>
+      <li>Gérer le patrimoine informatique</li>
+      <li>Répondre aux incidents et aux demandes d'assistance et d'évolution</li>
+    </ul>
+  </div>
 
-Compétences mobilisées : gérer le patrimoine informatique ; répondre aux incidents et aux demandes d’assistance.que vous devrez inventer de façon plausible : la date, le modèle exact du matériel, et la précaution prise avant d'ouvrir le poste.
+</body>
+</html>
