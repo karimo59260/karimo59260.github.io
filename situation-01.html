@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Situation n° 1 — titre — Prénom Nom</title>
+  <title>Situation n° 1 — Maquette de virtualisation sous Hyper-V — Karim Touati</title>
   <style>
     body { font-family: system-ui, Arial, sans-serif; max-width: 760px; margin: 0 auto;
            padding: 24px 16px 64px; line-height: 1.6; color: #1a1a1a; }
@@ -12,6 +12,13 @@
     .meta { color: #555; margin: 0 0 24px; font-size: .95rem; }
     h2 { margin-top: 32px; font-size: 1.15rem; color: #0F766E;
          border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+    code { background: #F4F7F6; padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid #e3e3e3; vertical-align: top; }
+    th { background: #F4F7F6; }
+    figure { margin: 16px 0 0; }
+    figure svg { width: 100%; height: auto; display: block; }
+    figcaption { color: #555; font-size: .9rem; margin-top: 6px; }
     .competences { margin-top: 36px; background: #F4F7F6; border-left: 4px solid #0F766E;
                    padding: 12px 16px; }
     .competences ul { margin: 6px 0 0; padding-left: 20px; }
@@ -21,40 +28,114 @@
 
   <p><a class="retour" href="index.html">&larr; Retour au portfolio</a></p>
 
-  <h1>Titre de la situation</h1>
-  <p class="meta">Lieu ou contexte (anonymisé) — période — option SISR / SLAM</p>
+  <h1>Monter une maquette de virtualisation sous Hyper-V</h1>
+  <p class="meta">MCX, PME fictive de la métropole lilloise — décembre 2026 — option SISR</p>
 
   <h2>Contexte</h2>
-  <p>Où, quand, pour qui. Trois lignes.</p>
+  <p>MCX compte une trentaine de salariés et un service informatique de deux personnes :
+     un responsable systèmes et réseaux, et moi en tant qu'alternant BTS SIO SISR.
+     L'entreprise veut tester des serveurs Linux et le passage à Windows 11 sans toucher
+     à la production, mais elle n'a pas de laboratoire de test.</p>
 
   <h2>Problématique</h2>
-  <p>Le problème posé, daté et mesuré. Depuis quand ? Qui était gêné, et à quel point ?</p>
+  <p>Le responsable m'a demandé de monter une maquette virtualisée sous Hyper-V, avec un
+     serveur Ubuntu et un poste client Windows 11 qui communiquent entre eux. La maquette
+     doit pouvoir revenir à un état propre grâce aux points de contrôle, et la création
+     d'une nouvelle VM Linux doit se faire en une seule commande PowerShell.</p>
+
+  <h2>Environnement technique</h2>
+  <figure>
+    <svg viewBox="0 0 760 416" role="img" aria-label="Les VM communiquent par le Default Switch d'Hyper-V" font-family="system-ui, Arial, sans-serif" font-size="13">
+      <rect x="300" y="52" width="160" height="40" rx="8" fill="none" stroke="#6b7280" stroke-width="1.25"/>
+      <text x="380" y="76" text-anchor="middle" fill="#1a1a1a">Internet</text>
+      <path d="M380 92V176M380 232V260M148 260H612M148 260V288M380 260V288M612 260V288" fill="none" stroke="#6b7280" stroke-width="1.25"/>
+      <text x="390" y="116" font-size="11.5" fill="#555">NAT</text>
+      <rect x="24" y="128" width="712" height="264" rx="8" fill="#F4F7F6" stroke="#6b7280" stroke-width="1.25"/>
+      <path d="M380 128V176" stroke="#6b7280" stroke-width="1.25"/>
+      <text x="40" y="152" font-weight="600" fill="#1a1a1a">Poste hôte Hyper-V</text>
+      <text x="40" y="168" font-size="11.5" fill="#555">PC Gigabyte A16, Windows Éducation</text>
+      <rect x="230" y="176" width="300" height="56" rx="8" fill="#E1F0EE" stroke="#0F766E" stroke-width="2"/>
+      <text x="380" y="200" text-anchor="middle" font-weight="600" fill="#1a1a1a">Default Switch</text>
+      <text x="380" y="218" text-anchor="middle" font-size="11.5" fill="#1a1a1a">Commutateur virtuel, accès Internet par NAT</text>
+      <rect x="40" y="288" width="216" height="88" rx="8" fill="#fff" stroke="#6b7280" stroke-width="1.25"/>
+      <text x="52" y="312" font-weight="600" fill="#1a1a1a">MCX-LNX01</text>
+      <text x="52" y="328" font-size="11.5" fill="#1a1a1a">Ubuntu Server 24.04.3</text>
+      <text x="52" y="344" font-size="11.5" fill="#1a1a1a">Utilisateur etudiant</text>
+      <text x="52" y="360" font-size="11.5" fill="#1a1a1a">Accès SSH depuis Windows</text>
+      <rect x="272" y="288" width="216" height="88" rx="8" fill="#fff" stroke="#6b7280" stroke-width="1.25"/>
+      <text x="284" y="312" font-weight="600" fill="#1a1a1a">VM Windows 11</text>
+      <text x="284" y="328" font-size="11.5" fill="#1a1a1a">Windows 11 Entreprise (éval.)</text>
+      <text x="284" y="344" font-size="11.5" fill="#1a1a1a">Compte local etudiant</text>
+      <text x="284" y="360" font-size="11.5" fill="#1a1a1a">TPM virtuel, session avancée</text>
+      <rect x="504" y="288" width="216" height="88" rx="8" fill="#fff" stroke="#6b7280" stroke-width="1.25" stroke-dasharray="5 4"/>
+      <text x="516" y="312" font-weight="600" fill="#1a1a1a">MCX-LNX02</text>
+      <text x="516" y="328" font-size="11.5" fill="#1a1a1a">Créée par le script PowerShell</text>
+      <text x="516" y="344" font-size="11.5" fill="#1a1a1a">2 Go RAM, 2 vCPU, 25 Go</text>
+      <text x="516" y="360" font-size="11.5" fill="#1a1a1a">Démarre sur l'ISO Ubuntu</text>
+    </svg>
+    <figcaption>Les trois VM de génération 2 sont reliées au Default Switch. MCX-LNX02, en pointillés,
+      est créée par le script PowerShell. Les fichiers sont rangés dans <code>C:\HyperV\ISO</code>
+      et <code>C:\HyperV\VM</code>.</figcaption>
+  </figure>
 
   <h2>Démarche</h2>
-  <p>Ce que vous avez testé, dans l'ordre. Ce que vous avez écarté, et sur quel critère.
-     C'est le bloc que le jury lit le plus attentivement.</p>
+  <ol>
+    <li>J'ai activé Hyper-V sur Windows Éducation et préparé l'arborescence <code>C:\HyperV</code>.</li>
+    <li>J'ai récupéré les ISO d'Ubuntu Server 24.04.3 et de Windows 11 Entreprise (version d'évaluation, en français).</li>
+    <li>J'ai choisi le commutateur « Default Switch », qui donne aux VM un accès Internet par NAT.</li>
+    <li>J'ai créé la VM Linux MCX-LNX01 en génération 2, avec le démarrage sécurisé réglé sur le modèle Microsoft UEFI CA, puis installé Ubuntu avec l'utilisateur <code>etudiant</code> et le serveur OpenSSH.</li>
+    <li>Une première VM Linux avait un problème de connexion : je l'ai supprimée puis recréée proprement. J'ai ensuite mis Ubuntu à jour et testé la connexion SSH depuis Windows.</li>
+    <li>J'ai créé la VM Windows 11 en génération 2, avec TPM virtuel et démarrage sécurisé, un compte local <code>etudiant</code>, puis activé la session avancée.</li>
+    <li>J'ai exploité la maquette avec les points de contrôle et les commandes PowerShell Hyper-V (<code>Get-VM</code>, <code>Checkpoint-VM</code>, <code>Restore-VMSnapshot</code>).</li>
+    <li>J'ai écrit le script <code>New-MaquetteLinux.ps1</code>, qui crée en une fois une VM Ubuntu prête à installer : 2 Go de RAM, 2 processeurs, disque dynamique de 25 Go, ISO montée et démarrage sur le DVD.</li>
+  </ol>
 
   <h2>Outils mobilisés</h2>
   <ul>
-    <li>Outil ou matériel — version</li>
-    <li>Outil ou matériel — version</li>
+    <li>Hyper-V et le Gestionnaire Hyper-V — Windows Éducation</li>
+    <li>Ubuntu Server — 24.04.3 LTS, avec OpenSSH</li>
+    <li>Windows 11 Entreprise — version d'évaluation</li>
+    <li>PowerShell — module Hyper-V</li>
+    <li>Client SSH de Windows et commande <code>ping</code></li>
   </ul>
 
   <h2>Précautions prises</h2>
-  <p>Sauvegarde, test de restauration, fenêtre d'intervention, information des utilisateurs,
-     décharge électrostatique… ce que vous avez protégé avant d'agir.</p>
+  <p>Toute la maquette tourne sur un poste isolé de la production. J'ai créé un point de contrôle
+     avant chaque modification importante pour pouvoir revenir en arrière. Les VM utilisent des
+     comptes locaux dédiés et des ISO officielles. J'ai désactivé les points de contrôle automatiques
+     dans le script pour garder la main sur les états enregistrés.</p>
 
   <h2>Résultats</h2>
-  <p>Un avant, un après, un chiffre : un débit, une durée, une température, un nombre de postes
-     ou de tickets.</p>
+  <table>
+    <thead>
+      <tr><th>Test</th><th>Commande ou méthode</th><th>Résultat</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Accès Internet de la VM Linux</td><td><code>sudo apt update</code></td><td>Les dépôts répondent, système à jour</td></tr>
+      <tr><td>Connexion SSH depuis Windows</td><td><code>ssh etudiant@&lt;IP de MCX-LNX01&gt;</code></td><td>Connexion réussie</td></tr>
+      <tr><td>Communication Windows vers Linux</td><td><code>ping &lt;IP de MCX-LNX01&gt;</code></td><td>Réponses sans perte</td></tr>
+      <tr><td>TPM de la VM Windows 11</td><td><code>tpm.msc</code></td><td>TPM 2.0 prêt à l'emploi</td></tr>
+      <tr><td>Démarrage sécurisé</td><td><code>msinfo32</code></td><td>Activé</td></tr>
+      <tr><td>Session avancée</td><td>Connexion avec vmconnect</td><td>Presse-papiers partagé, résolution adaptée</td></tr>
+    </tbody>
+  </table>
 
   <h2>Bilan personnel</h2>
-  <p>Une limite assumée, un apprentissage, et ce que vous feriez autrement demain.</p>
+  <p>Je connaissais VirtualBox ; ce TP m'a fait passer à Hyper-V, demandé en entreprise. Recréer la
+     première VM Linux m'a permis de mieux comprendre le réseau virtuel. Avec le script PowerShell,
+     j'ai appris qu'un seul accent grave (backtick) mal placé suffit à faire échouer une commande.
+     Pour aller plus loin, je remplacerais le Default Switch par un commutateur interne avec des
+     adresses IP fixes, et j'installerais un vrai service (web, DNS ou partage de fichiers) sur le
+     serveur Ubuntu.</p>
 
   <div class="competences">
     <strong>Compétences mobilisées</strong>
     <ul>
-      <li>Compétence du bloc U5 concernée</li>
+      <li>Gérer le patrimoine informatique</li>
+      <li>Mettre à disposition des utilisateurs un service informatique</li>
+      <li>Organiser son développement professionnel</li>
+      <li>Installer, tester et déployer une solution d'infrastructure réseau (bloc 2 SISR)</li>
+      <li>Exploiter, dépanner et superviser une solution d'infrastructure réseau (bloc 2 SISR)</li>
     </ul>
   </div>
 
