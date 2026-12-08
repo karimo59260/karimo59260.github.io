@@ -21,7 +21,7 @@ Le site est une seule page d'accueil (`index.html`) organisée en cinq rubriques
 | `situation-03.html` | Diagnostiquer des redémarrages répétés | Diagnostic, matériel |
 | `situation-04.html` | Passer à Windows Éducation pour utiliser Hyper-V | Systèmes, licences |
 
-Le fichier `tp-camille.md` vient du modèle de départ : c’est un exemple, pas un travail personnel.
+Le dossier `tp/` rassemble d’anciens comptes rendus en Markdown (`tp-camille.md`, `tp-situation-a.md`, `tp-situation-b.md`). `tp-camille.md` vient du modèle de départ : c’est un exemple, pas un travail personnel.
 
 ## Organisation du dépôt
 
@@ -29,7 +29,7 @@ Le fichier `tp-camille.md` vient du modèle de départ : c’est un exemple, pas
 karimo59260.github.io/
 ├── index.html          page d'accueil du portfolio
 ├── situation-XX.html   une page par situation professionnelle
-├── *.md                comptes rendus de TP en Markdown
+├── tp/                 anciens comptes rendus de TP en Markdown
 └── README.md           ce fichier
 ```
 
